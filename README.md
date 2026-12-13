@@ -1,6 +1,6 @@
 # Predicting Self-Reported Diabetes
 
-A portfolio case study by Sanduni Silva. It summarizes a machine learning analysis of the CDC’s 2015 BRFSS survey using aggregate findings and an interactive cutoff comparison.
+This ML project summarizes a machine learning analysis of the CDC’s 2015 BRFSS survey using aggregate findings and an interactive cutoff comparison.
 
 ## Preview
 
