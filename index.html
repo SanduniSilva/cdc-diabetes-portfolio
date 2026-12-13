@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sanduni Silva’s machine learning case study on classifying self-reported diabetes using CDC survey data.">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Predicting Self-Reported Diabetes | Sanduni Silva</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="#overview">
+        <span class="monogram" aria-hidden="true">SS</span>
+        <span>Sanduni Silva</span>
+      </a>
+      <nav aria-label="Site navigation">
+        <a href="#approach">Approach</a>
+        <a href="#results">Results</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" id="overview" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Machine learning case study</p>
+        <h1 id="page-title">Predicting <em>self-reported</em> diabetes</h1>
+        <p class="lead">I used CDC survey responses to compare four classifiers and measure the trade-off between identifying reported cases and generating false alerts.</p>
+        <div class="hero-actions">
+          <a href="#results" class="button button-primary">Explore results</a>
+          <a href="#approach" class="button button-secondary">View the approach</a>
+        </div>
+        <p class="project-meta">Rensselaer Polytechnic Institute <span aria-hidden="true">/</span> Python, pandas, scikit-learn</p>
+      </div>
+
+      <figure class="hero-chart">
+        <figcaption>Held-out test results <span>Cutoff 0.24</span></figcaption>
+        <div class="chart-rule"></div>
+        <p class="chart-total">10,867</p>
+        <p class="chart-description">survey records flagged for follow-up</p>
+        <div class="flag-bar" aria-hidden="true">
+          <div></div><div></div>
+        </div>
+        <div class="chart-legend">
+          <div><i class="legend-marker marker-primary" aria-hidden="true"></i><strong>4,186</strong><span>Reported cases caught</span></div>
+          <div><i class="legend-marker marker-secondary" aria-hidden="true"></i><strong>6,681</strong><span>False alerts</span></div>
+        </div>
+        <p class="chart-note">The test set held 45,895 survey records. A false alert is a flag for a record without reported diabetes.</p>
+      </figure>
+    </section>
+
+    <section class="test-metrics" id="results" aria-label="Final test metrics">
+      <div class="metric">
+        <span class="metric-name">Recall</span>
+        <strong>59.64<span>%</span></strong>
+        <p>Share of reported cases identified.</p>
+      </div>
+      <div class="metric">
+        <span class="metric-name">Precision</span>
+        <strong>38.52<span>%</span></strong>
+        <p>Share of alerts that matched a reported case.</p>
+      </div>
+      <div class="metric">
+        <span class="metric-name">ROC AUC</span>
+        <strong>0.8131</strong>
+        <p>Ability to distinguish the two classes across cutoffs.</p>
+      </div>
+    </section>
+
+    <section class="editorial" id="approach" aria-labelledby="approach-title">
+      <div>
+        <p class="eyebrow"><span></span> Approach</p>
+        <h2 id="approach-title">From survey records to a tested model</h2>
+        <p class="section-intro">The analysis classified existing self-reports from the CDC’s 2015 Behavioral Risk Factor Surveillance System. The positive label means the respondent reported diabetes.</p>
+      </div>
+      <dl class="method-list">
+        <div>
+          <dt>Prepare the data</dt>
+          <dd>Removed 24,206 exact duplicate rows, leaving 229,474 distinct records and 21 predictors. Reported diabetes made up 15.29% of records after deduplication.</dd>
+        </div>
+        <div>
+          <dt>Compare four classifiers</dt>
+          <dd>Compared logistic regression, decision tree, random forest, and histogram gradient boosting. Both training-size options used the same three validation folds. Pooled validation average precision favored boosting and the 80/20 split.</dd>
+        </div>
+        <div>
+          <dt>Select a cutoff, then test</dt>
+          <dd>Selected the cutoff by diabetes-class F1 on validation data. Refit the model using the original class mix, then evaluated it on the held-out test set. Test F1 was 0.4681 and average precision was 0.4284.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="cutoff-section" aria-labelledby="cutoff-title">
+      <div>
+        <p class="eyebrow"><span></span> Decision threshold</p>
+        <h2 id="cutoff-title">A lower cutoff catches more cases</h2>
+        <p class="section-intro">Compare two cutoffs on the same validation rows. More reported cases were flagged at 0.24, while a smaller share of those flags matched reported diabetes.</p>
+        <p class="validation-note">These figures come from pooled predictions across the three validation folds.</p>
+      </div>
+      <div class="comparison" aria-label="Validation cutoff comparison">
+        <div class="comparison-toolbar">
+          <span>Compare validation cutoffs</span>
+          <div class="cutoff-controls" role="group" aria-label="Validation cutoff">
+            <button type="button" data-cutoff="default" aria-pressed="false">0.50</button>
+            <button type="button" data-cutoff="selected" aria-pressed="true">0.24</button>
+          </div>
+        </div>
+        <div class="metric-track recall-track">
+          <div><span>Recall</span><strong id="validation-recall">60.76%</strong></div>
+          <div class="track" aria-hidden="true"><span id="recall-fill" style="--fill: 60.76%"></span></div>
+        </div>
+        <div class="metric-track precision-track">
+          <div><span>Precision</span><strong id="validation-precision">38.64%</strong></div>
+          <div class="track" aria-hidden="true"><span id="precision-fill" style="--fill: 38.64%"></span></div>
+        </div>
+        <p class="comparison-f1">Diabetes-class F1 <strong id="validation-f1">0.4724</strong></p>
+        <span id="cutoff-status" class="sr-only" role="status"></span>
+        <noscript><p>At 0.50, validation recall was 16.51%, precision was 58.16%, and F1 was 0.2571.</p></noscript>
+      </div>
+    </section>
+
+    <section class="editorial features-section" aria-labelledby="features-title">
+      <div>
+        <p class="eyebrow"><span></span> Predictor relevance</p>
+        <h2 id="features-title">BMI and general health mattered most</h2>
+        <p class="section-intro">Shuffling a predictor breaks its connection with the target. The chart shows the average precision lost when each value was shuffled in a sample from the first validation fold.</p>
+      </div>
+      <figure class="importance">
+        <figcaption>Decrease in validation average precision</figcaption>
+        <ul>
+          <li><span>BMI</span><div aria-hidden="true" style="--fill: 96.11%"></div><strong>0.0865</strong></li>
+          <li><span>General health</span><div aria-hidden="true" style="--fill: 82.67%"></div><strong>0.0744</strong></li>
+          <li><span>Age</span><div aria-hidden="true" style="--fill: 43.78%"></div><strong>0.0394</strong></li>
+          <li><span>High blood pressure</span><div aria-hidden="true" style="--fill: 35.78%"></div><strong>0.0322</strong></li>
+          <li><span>High cholesterol</span><div aria-hidden="true" style="--fill: 30.56%"></div><strong>0.0275</strong></li>
+        </ul>
+      </figure>
+    </section>
+
+    <section class="closing" id="sources" aria-labelledby="sources-title">
+      <div>
+        <p class="eyebrow"><span></span> Interpretation</p>
+        <h2 id="sources-title">What the results support</h2>
+        <p class="section-intro">At the selected cutoff, about 24 of every 100 test records would be flagged for review, and about nine would correspond to reported diabetes.</p>
+        <p>This is an internal estimate from one survey year. The outer split left 507 test records with the same predictor values as training records. Independent survey data would provide a stronger check before any outreach use.</p>
+      </div>
+      <div class="sources">
+        <a href="https://www.cdc.gov/brfss/annual_data/annual_2015.html"><strong>CDC BRFSS</strong><span>2015 survey documentation</span></a>
+        <a href="https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset"><strong>Kaggle dataset</strong><span>Diabetes Health Indicators</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><span>Sanduni Silva</span><a href="#overview">Back to overview</a></div>
+  </footer>
+</body>
+</html>
