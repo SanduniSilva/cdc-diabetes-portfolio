@@ -41,16 +41,16 @@
       <figure class="hero-chart">
         <figcaption>Held-out test results <span>Cutoff 0.24</span></figcaption>
         <div class="chart-rule"></div>
-        <p class="chart-total">10,867</p>
-        <p class="chart-description">survey records flagged for follow-up</p>
+        <p class="chart-total">23.68%</p>
+        <p class="chart-description">of test records flagged for follow-up</p>
         <div class="flag-bar" aria-hidden="true">
           <div></div><div></div>
         </div>
         <div class="chart-legend">
-          <div><i class="legend-marker marker-primary" aria-hidden="true"></i><strong>4,186</strong><span>Reported cases caught</span></div>
-          <div><i class="legend-marker marker-secondary" aria-hidden="true"></i><strong>6,681</strong><span>False alerts</span></div>
+          <div><i class="legend-marker marker-primary" aria-hidden="true"></i><strong>38.52%</strong><span>Of flags matched reported diabetes</span></div>
+          <div><i class="legend-marker marker-secondary" aria-hidden="true"></i><strong>61.48%</strong><span>Of flags were false alerts</span></div>
         </div>
-        <p class="chart-note">The test set held 45,895 survey records. A false alert is a flag for a record without reported diabetes.</p>
+        <p class="chart-note">A false alert is a flag for a record without reported diabetes.</p>
       </figure>
     </section>
 
@@ -145,8 +145,8 @@
       <div>
         <p class="eyebrow"><span></span> Interpretation</p>
         <h2 id="sources-title">What the results support</h2>
-        <p class="section-intro">At the selected cutoff, about 24 of every 100 test records would be flagged for review, and about nine would correspond to reported diabetes.</p>
-        <p>This is an internal estimate from one survey year. The outer split left 507 test records with the same predictor values as training records. Independent survey data would provide a stronger check before any outreach use.</p>
+        <p class="section-intro">At the selected cutoff, 9.12% of all test records both reported diabetes and were flagged by the model.</p>
+        <p>This is an internal estimate from one survey year. About 1.10% of test records shared all predictor values with a training record. Independent survey data would provide a stronger check before any outreach use.</p>
       </div>
       <div class="sources">
         <a href="https://www.cdc.gov/brfss/annual_data/annual_2015.html"><strong>CDC BRFSS</strong><span>2015 survey documentation</span></a>
